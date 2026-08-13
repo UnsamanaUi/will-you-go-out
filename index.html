@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Go Out With Me? 💗</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,255,255,.7) 0 4px, transparent 5px),
+      radial-gradient(circle at 80% 15%, rgba(255,255,255,.65) 0 5px, transparent 6px),
+      linear-gradient(135deg, #ffb7dc, #f78fc4 50%, #ffb1d8);
+    font-family: "Courier New", monospace;
+    color: #fff;
+  }
+
+  .scene {
+    width: min(92vw, 620px);
+    text-align: center;
+    position: relative;
+  }
+
+  .sparkle {
+    position: absolute;
+    color: #fff;
+    font-size: 25px;
+    animation: float 3s ease-in-out infinite;
+    opacity: .85;
+  }
+  .s1 { left: 4%; top: 8%; }
+  .s2 { right: 4%; top: 20%; animation-delay: .8s; }
+  .s3 { left: 10%; bottom: 13%; animation-delay: 1.4s; }
+  .s4 { right: 10%; bottom: 7%; animation-delay: 2s; }
+
+  .card {
+    background: rgba(255, 113, 174, .35);
+    border: 5px solid #fff;
+    border-radius: 28px;
+    padding: 28px 20px 34px;
+    box-shadow: 0 10px 0 rgba(181, 46, 111, .25), 0 20px 45px rgba(150, 35, 90, .2);
+    backdrop-filter: blur(4px);
+  }
+
+  .cat {
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 25px;
+    border: 7px solid #ff4f9a;
+    border-radius: 24px;
+    background: #17151d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 0 5px #ff9ac7, 0 7px 0 #9f285f;
+    font-size: 78px;
+  }
+
+  h1 {
+    margin: 8px 0 30px;
+    font-size: clamp(28px, 7vw, 52px);
+    line-height: 1.05;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 3px 3px 0 #c42b73;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    min-height: 105px;
+    position: relative;
+  }
+
+  button {
+    font-family: "Courier New", monospace;
+    font-weight: 900;
+    cursor: pointer;
+    border: 4px solid #fff;
+    transition: transform .15s ease;
+  }
+
+  #yes {
+    min-width: 240px;
+    padding: 20px 30px;
+    border-radius: 18px;
+    background: #ed167c;
+    color: #fff;
+    font-size: 34px;
+    box-shadow: 0 8px 0 #a91b59;
+    text-shadow: 2px 2px 0 #a91b59;
+  }
+  #yes:hover { transform: scale(1.05); }
+
+  #no {
+    min-width: 95px;
+    padding: 11px 20px;
+    border-radius: 14px;
+    background: #ffd8eb;
+    color: #a51f5c;
+    font-size: 18px;
+    box-shadow: 0 5px 0 #d77aa5;
+    position: relative;
+  }
+
+  .hint {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #fff;
+    opacity: .9;
+  }
+
+  .result {
+    display: none;
+    animation: pop .55s cubic-bezier(.17,.89,.32,1.49);
+  }
+  .result h2 {
+    font-size: clamp(38px, 10vw, 70px);
+    margin: 5px 0 12px;
+    text-shadow: 4px 4px 0 #c42b73;
+  }
+  .result p {
+    font-size: 20px;
+    margin: 0;
+  }
+  .heart {
+    font-size: 72px;
+    animation: beat 1s infinite;
+  }
+
+  .confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .piece {
+    position: absolute;
+    top: -30px;
+    font-size: 24px;
+    animation: fall linear forwards;
+  }
+
+  @keyframes float {
+    50% { transform: translateY(-12px) rotate(8deg); }
+  }
+  @keyframes pop {
+    from { transform: scale(.3); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes beat {
+    50% { transform: scale(1.18); }
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 22px 14px 28px; }
+    .cat { width: 120px; height: 120px; font-size: 64px; }
+    #yes { min-width: 190px; font-size: 28px; padding: 17px 22px; }
+    .buttons { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+  <div class="scene">
+    <span class="sparkle s1">✦</span>
+    <span class="sparkle s2">✧</span>
+    <span class="sparkle s3">✦</span>
+    <span class="sparkle s4">♡</span>
+
+    <div class="card">
+      <div id="question">
+        <div class="cat">ฅ^•ﻌ•^ฅ</div>
+        <h1>Will you go<br>out with me?</h1>
+
+        <div class="buttons">
+          <button id="yes">YES ✨</button>
+          <button id="no">No</button>
+        </div>
+        <div class="hint">Choose wisely... 💗</div>
+      </div>
+
+      <div id="result" class="result">
+        <div class="heart">💗</div>
+        <h2>YAY!!!</h2>
+        <p>It's a date! 🥰✨</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+<script>
+const no = document.getElementById("no");
+const yes = document.getElementById("yes");
+const question = document.getElementById("question");
+const result = document.getElementById("result");
+const confetti = document.getElementById("confetti");
+
+let noClicks = 0;
+
+function moveNo() {
+  noClicks++;
+  const maxX = Math.min(window.innerWidth * .35, 180);
+  const maxY = Math.min(window.innerHeight * .25, 130);
+  const x = (Math.random() * 2 - 1) * maxX;
+  const y = (Math.random() * 2 - 1) * maxY;
+  no.style.transform = `translate(${x}px, ${y}px) rotate(${(Math.random()*12)-6}deg)`;
+  if (noClicks >= 3) no.textContent = "Are you sure? 😭";
+  if (noClicks >= 6) no.textContent = "Really? 🥺";
+}
+
+no.addEventListener("mouseenter", moveNo);
+no.addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  moveNo();
+});
+
+yes.addEventListener("click", () => {
+  question.style.display = "none";
+  result.style.display = "block";
+  launchConfetti();
+});
+
+function launchConfetti() {
+  const icons = ["💗","💕","💖","✨","🌸","♥","♡"];
+  for (let i = 0; i < 55; i++) {
+    const p = document.createElement("div");
+    p.className = "piece";
+    p.textContent = icons[Math.floor(Math.random() * icons.length)];
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = (2.5 + Math.random() * 3) + "s";
+    p.style.animationDelay = (Math.random() * .8) + "s";
+    confetti.appendChild(p);
+    setTimeout(() => p.remove(), 6000);
+  }
+}
+</script>
+</body>
+</html>
